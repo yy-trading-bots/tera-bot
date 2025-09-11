@@ -1,4 +1,8 @@
-config.py
-test.py
 *.pyc
 __pycache__
+.venv/
+.vscode/
+settings.toml
+.coverage
+.pytest_cache
+build/
