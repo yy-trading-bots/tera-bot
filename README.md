@@ -3,7 +3,7 @@
 </div>
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)
-[![Coverage 98.07%](https://img.shields.io/badge/coverage-98.07%25-brightgreen.svg)](#)
+[![Coverage 98.12%](https://img.shields.io/badge/coverage-98.12%25-brightgreen.svg)](#)
 [![CI](https://github.com/yy-trading-bots/tera-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/yy-trading-bots/tera-bot/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/yy-trading-bots/tera-bot)](https://github.com/yy-trading-bots/tera-bot/blob/master/LICENSE)
 
@@ -67,13 +67,13 @@ The bot relies on the following set of indicators
 
 When the position state is not pending (virtual), technical checks are applied.
 
-Long entry confirmation conditions (pseudocode):
+**Long entry confirmation conditions (pseudocode):**
 
 ```py
 long_condition = price < EMA_100 and MACD_12 > MACD_26 and MACD_12 < 0 and RSI_6 > 50
 ```
 
-Short entry confirmation conditions (pseudocode):
+**Short entry confirmation conditions (pseudocode):**
 
 ```py
 short_condition = price > EMA_100 and MACD_12 < MACD_26 and MACD_12 > 0 and RSI_6 < 50
