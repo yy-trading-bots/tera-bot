@@ -28,14 +28,16 @@ The project serves as a concise reference implementation for developers building
 
 TeraBot uses a **two-step process** to decide when to enter a position:
 
-1. **State condition**  
-   TeraBot models trading as a **finite state machine (FSM)** implemented with the **State design pattern**.
-   - The decision to open a position depends on the current state.
-   - The **current state** is determined by the outcome of the previous trade (TP or SL).
-   - When a position is active, the bot continuously monitors the market price against the configured stop-loss (SL) and take-profit (TP) levels. Once either level is reached, the position is closed and the state is updated.
-   - This mechanism creates a structured decision flow, enabling the bot to anticipate the next move without relying solely on traditional technical indicators.
+### 1. **State condition**
 
-### State hierarchy
+TeraBot models trading as a **finite state machine (FSM)** implemented with the **State design pattern**.
+
+- The decision to open a position depends on the current state.
+- The **current state** is determined by the outcome of the previous trade (TP or SL).
+- When a position is active, the bot continuously monitors the market price against the configured stop-loss (SL) and take-profit (TP) levels. Once either level is reached, the position is closed and the state is updated.
+- This mechanism creates a structured decision flow, enabling the bot to anticipate the next move without relying solely on traditional technical indicators.
+
+#### State hierarchy
 
 - **`PositionState` (root)** — Abstract interface for all states. Defines the entry method called on each loop iteration.
 - **`FlatPositionState`** — Decides if a new position should be opened. This can be a real order (confirmed) or a virtual one (pending).
@@ -45,7 +47,7 @@ TeraBot uses a **two-step process** to decide when to enter a position:
   <img src="assets/state-hierarchy-diagram.png" alt="State Hierarchy Diagram" width="600"/>
 </div>
 
-### State transitions
+#### State transitions
 
 - **Virtual Positions (Pending)** — In `ShortPendingState` or `LongPendingState`, no real orders are placed. The bot simulates as if a position was open, then transitions to the matching `ActivePositionState`.
 - **Confirmed Positions** — `ShortConfirmedState` or `LongConfirmedState` place real market orders.
@@ -55,7 +57,7 @@ TeraBot uses a **two-step process** to decide when to enter a position:
   <img src="assets/state-transition-diagram.png" alt="State Transition Diagram"/>
 </div>
 
-2. **Technical analysis confirmation**
+### 2. **Technical analysis confirmation**
 
 The bot relies on the following set of indicators
 
